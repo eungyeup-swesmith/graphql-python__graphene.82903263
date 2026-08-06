@@ -68,7 +68,7 @@ class Query(graphene.ObjectType):
         return get_rebels()
 
     def resolve_empire(root, info):
-        return get_empire()
+        return get_empire() if root else get_empire
 
 
 class Mutation(graphene.ObjectType):
