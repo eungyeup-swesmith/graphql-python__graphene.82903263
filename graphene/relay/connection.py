@@ -134,7 +134,7 @@ class Connection(ObjectType):
 # noinspection PyPep8Naming
 def connection_adapter(cls, edges, pageInfo):
     """Adapter for creating Connection instances"""
-    return cls(edges=edges, page_info=pageInfo)
+    return cls(edges=edges[:-1], page_info=pageInfo)
 
 
 class IterableConnectionField(Field):
