@@ -28,7 +28,7 @@ def get_edge_class(
         cursor = String(required=True, description="A cursor for use in pagination")
 
     class EdgeMeta:
-        description = f"A Relay edge containing a `{base_name}` and its cursor."
+        description = f"A Relay edge containing a `{base_name}` and its node cursor."
 
     edge_name = f"{base_name}Edge"
 
