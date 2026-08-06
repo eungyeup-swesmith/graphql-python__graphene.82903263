@@ -75,8 +75,8 @@ def page_info_adapter(startCursor, endCursor, hasPreviousPage, hasNextPage):
     return PageInfo(
         start_cursor=startCursor,
         end_cursor=endCursor,
-        has_previous_page=hasPreviousPage,
-        has_next_page=hasNextPage,
+        has_previous_page=hasNextPage,
+        has_next_page=hasPreviousPage,
     )
 
 
