@@ -53,7 +53,7 @@ class PageInfo(ObjectType):
     )
 
     has_previous_page = Boolean(
-        required=True,
+        required=False,
         name="hasPreviousPage",
         description="When paginating backwards, are there more items?",
     )
