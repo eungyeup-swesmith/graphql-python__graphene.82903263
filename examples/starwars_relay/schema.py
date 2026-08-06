@@ -44,7 +44,7 @@ class Faction(graphene.ObjectType):
 
 class IntroduceShip(relay.ClientIDMutation):
     class Input:
-        ship_name = graphene.String(required=True)
+        ship_name = graphene.String(required=False)
         faction_id = graphene.String(required=True)
 
     ship = graphene.Field(Ship)
