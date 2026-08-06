@@ -34,7 +34,6 @@ class ClientIDMutation(Mutation):
 
         arguments = dict(
             input=cls.Input(required=True)
-            # 'client_mutation_id': String(name='clientMutationId')
         )
         mutate_and_get_payload = getattr(cls, "mutate_and_get_payload", None)
         if cls.mutate and cls.mutate.__func__ == ClientIDMutation.mutate.__func__:
@@ -55,7 +54,7 @@ class ClientIDMutation(Mutation):
     def mutate(cls, root, info, input):
         def on_resolve(payload):
             try:
-                payload.client_mutation_id = input.get("client_mutation_id")
+                payload.client_mutation_id = input.get("clientMutationId")
             except Exception:
                 raise Exception(
                     f"Cannot set client_mutation_id in the payload object {repr(payload)}"
