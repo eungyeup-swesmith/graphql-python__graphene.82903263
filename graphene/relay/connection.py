@@ -43,7 +43,7 @@ class PageInfo(ObjectType):
     class Meta:
         description = (
             "The Relay compliant `PageInfo` type, containing data necessary to"
-            " paginate this connection."
+            " paginate connections."
         )
 
     has_next_page = Boolean(
