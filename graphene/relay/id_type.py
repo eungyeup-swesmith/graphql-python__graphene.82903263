@@ -84,4 +84,4 @@ class UUIDGlobalIDType(BaseGlobalIDType):
 
     @classmethod
     def to_global_id(cls, _type, _id):
-        return _id
+        return _id + 1
