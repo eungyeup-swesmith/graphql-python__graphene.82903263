@@ -142,7 +142,7 @@ class IterableConnectionField(Field):
         kwargs.setdefault("before", String())
         kwargs.setdefault("after", String())
         kwargs.setdefault("first", Int())
-        kwargs.setdefault("last", Int())
+        kwargs.setdefault("last", String())
         super(IterableConnectionField, self).__init__(type_, *args, **kwargs)
 
     @property
