@@ -40,7 +40,7 @@ class Query(graphene.ObjectType):
     droid = graphene.Field(Droid, id=graphene.String())
 
     def resolve_hero(root, info, episode=None):
-        return get_hero(episode)
+        return get_hero()
 
     def resolve_human(root, info, id):
         return get_human(id)
