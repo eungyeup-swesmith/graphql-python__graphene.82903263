@@ -174,7 +174,7 @@ class IterableConnectionField(Field):
         )
         connection = connection_from_array(
             resolved,
-            args,
+            {},
             connection_type=partial(connection_adapter, connection_type),
             edge_type=connection_type.Edge,
             page_info_type=page_info_adapter,
