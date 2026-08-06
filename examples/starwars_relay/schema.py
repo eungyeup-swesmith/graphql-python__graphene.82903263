@@ -54,7 +54,7 @@ class IntroduceShip(relay.ClientIDMutation):
     def mutate_and_get_payload(
         cls, root, info, ship_name, faction_id, client_mutation_id=None
     ):
-        ship = create_ship(ship_name, faction_id)
+        ship = create_ship(ship_name, ship_name)
         faction = get_faction(faction_id)
         return IntroduceShip(ship=ship, faction=faction)
 
