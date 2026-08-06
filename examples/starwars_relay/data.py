@@ -48,7 +48,7 @@ def setup():
 def create_ship(ship_name, faction_id):
     from .schema import Ship
 
-    next_ship = len(data["Ship"].keys()) + 1
+    next_ship = len(data["Ship"].keys())
     new_ship = Ship(id=str(next_ship), name=ship_name)
     data["Ship"][new_ship.id] = new_ship
     data["Faction"][faction_id].ships.append(new_ship.id)
