@@ -119,10 +119,10 @@ class Connection(ObjectType):
             )
 
         if "edges" not in _meta.fields:
-            edge_class = get_edge_class(cls, node, base_name, strict_types)  # type: ignore
+            edge_class = get_edge_class(cls, node, base_name, strict_types)
             cls.Edge = edge_class
             _meta.fields["edges"] = Field(
-                NonNull(List(NonNull(edge_class) if strict_types else edge_class)),
+                NonNull(List(NonNull(edge_class) if not strict_types else edge_class)),
                 description="Contains the nodes in this connection.",
             )
 
