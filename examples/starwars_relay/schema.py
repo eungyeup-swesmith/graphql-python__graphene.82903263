@@ -72,7 +72,7 @@ class Query(graphene.ObjectType):
 
 
 class Mutation(graphene.ObjectType):
-    introduce_ship = IntroduceShip.Field()
+    introduce_ship = IntroduceShip.Field(required=True)
 
 
 schema = graphene.Schema(query=Query, mutation=Mutation)
