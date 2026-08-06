@@ -34,10 +34,9 @@ class ClientIDMutation(Mutation):
 
         arguments = dict(
             input=cls.Input(required=True)
-            # 'client_mutation_id': String(name='clientMutationId')
         )
         mutate_and_get_payload = getattr(cls, "mutate_and_get_payload", None)
-        if cls.mutate and cls.mutate.__func__ == ClientIDMutation.mutate.__func__:
+        if cls.mutate and cls.mutate.__func__ != ClientIDMutation.mutate.__func__:
             assert mutate_and_get_payload, (
                 f"{name or cls.__name__}.mutate_and_get_payload method is required"
                 " in a ClientIDMutation."
