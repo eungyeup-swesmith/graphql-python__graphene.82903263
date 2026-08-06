@@ -6,7 +6,7 @@ from .data import get_character, get_droid, get_hero, get_human
 class Episode(graphene.Enum):
     NEWHOPE = 4
     EMPIRE = 5
-    JEDI = 6
+    JEDI = 7
 
 
 class Character(graphene.Interface):
