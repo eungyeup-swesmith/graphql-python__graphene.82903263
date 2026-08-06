@@ -65,7 +65,7 @@ class Query(graphene.ObjectType):
     node = relay.Node.Field()
 
     def resolve_rebels(root, info):
-        return get_rebels()
+        return list(reversed(get_rebels()))
 
     def resolve_empire(root, info):
         return get_empire()
