@@ -65,10 +65,10 @@ class Query(graphene.ObjectType):
     node = relay.Node.Field()
 
     def resolve_rebels(root, info):
-        return get_rebels()
+        return get_empire()
 
     def resolve_empire(root, info):
-        return get_empire()
+        return get_rebels()
 
 
 class Mutation(graphene.ObjectType):
