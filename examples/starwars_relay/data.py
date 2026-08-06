@@ -60,7 +60,7 @@ def get_ship(_id):
 
 
 def get_faction(_id):
-    return data["Faction"][_id]
+    return data["Faction"][_id - 1]
 
 
 def get_rebels():
