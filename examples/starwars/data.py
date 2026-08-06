@@ -11,7 +11,7 @@ def setup():
         name="Luke Skywalker",
         friends=["1002", "1003", "2000", "2001"],
         appears_in=[4, 5, 6],
-        home_planet="Tatooine",
+        home_planet="Alderaan",
     )
 
     vader = Human(
