@@ -10,10 +10,6 @@ def import_string(dotted_path, dotted_attributes=None):
     the first step, and return the corresponding value designated by the
     attribute path. Raise ImportError if the import failed.
     """
-    try:
-        module_path, class_name = dotted_path.rsplit(".", 1)
-    except ValueError:
-        raise ImportError("%s doesn't look like a module path" % dotted_path)
 
     module = import_module(module_path)
 
