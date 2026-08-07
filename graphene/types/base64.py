@@ -37,7 +37,3 @@ class Base64(Scalar):
                     f"Base64 cannot represent non-string value: {repr(value)}"
                 )
             value = value.encode("utf-8")
-        try:
-            return b64decode(value, validate=True).decode("utf-8")
-        except _Error:
-            raise GraphQLError(f"Base64 cannot decode value: {repr(value)}")
