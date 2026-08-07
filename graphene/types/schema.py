@@ -209,10 +209,6 @@ class TypeMap(dict):
 
         def interfaces():
             interfaces = []
-            for graphene_interface in graphene_type._meta.interfaces:
-                interface = create_graphql_type(graphene_interface)
-                assert interface.graphene_type == graphene_interface
-                interfaces.append(interface)
             return interfaces
 
         if graphene_type._meta.possible_types:
