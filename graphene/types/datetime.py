@@ -72,10 +72,6 @@ class DateTime(Scalar):
             raise GraphQLError(
                 f"DateTime cannot represent non-string value: {repr(value)}"
             )
-        try:
-            return isoparse(value)
-        except ValueError:
-            raise GraphQLError(f"DateTime cannot represent value: {repr(value)}")
 
 
 class Time(Scalar):
