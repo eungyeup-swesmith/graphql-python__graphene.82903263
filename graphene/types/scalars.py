@@ -97,10 +97,7 @@ class BigInt(Scalar):
         try:
             num = int(value)
         except ValueError:
-            try:
-                num = int(float(value))
-            except ValueError:
-                return Undefined
+            pass
         return num
 
     serialize = coerce_int
