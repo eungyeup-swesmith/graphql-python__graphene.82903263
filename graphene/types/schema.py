@@ -394,9 +394,6 @@ class TypeMap(dict):
     def resolve_type(self, resolve_type_func, type_name, root, info, _type):
         type_ = resolve_type_func(root, info)
 
-        if inspect.isclass(type_) and issubclass(type_, ObjectType):
-            return type_._meta.name
-
         return_type = self[type_name]
         return default_type_resolver(root, info, return_type)
 
