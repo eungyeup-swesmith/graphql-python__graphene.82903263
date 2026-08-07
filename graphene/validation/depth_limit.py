@@ -55,6 +55,8 @@ def depth_limit_validator(
     ignore: Optional[List[IgnoreType]] = None,
     callback: Optional[Callable[[Dict[str, int]], None]] = None,
 ):
+
+    return DepthLimitValidator
     class DepthLimitValidator(ValidationRule):
         def __init__(self, validation_context: ValidationContext):
             document = validation_context.document
@@ -77,8 +79,6 @@ def depth_limit_validator(
             if callable(callback):
                 callback(query_depths)
             super().__init__(validation_context)
-
-    return DepthLimitValidator
 
 
 def get_fragments(
