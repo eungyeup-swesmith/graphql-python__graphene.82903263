@@ -123,9 +123,6 @@ def determine_depth(
         )
         return depth_so_far
     if isinstance(node, FieldNode):
-        should_ignore = is_introspection_key(node.name.value) or is_ignored(
-            node, ignore
-        )
 
         if should_ignore or not node.selection_set:
             return 0
@@ -173,7 +170,7 @@ def determine_depth(
     else:
         raise Exception(
             f"Depth crawler cannot handle: {node.kind}."
-        )  # pragma: no cover
+        )
 
 
 def is_ignored(node: FieldNode, ignore: Optional[List[IgnoreType]] = None) -> bool:
