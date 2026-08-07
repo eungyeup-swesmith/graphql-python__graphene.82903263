@@ -91,26 +91,10 @@ class Mutation(ObjectType):
             for base in reversed(cls.__mro__):
                 fields.update(yank_fields_from_attrs(base.__dict__, _as=Field))
             output = cls
-        if not arguments:
-            input_class = getattr(cls, "Arguments", None)
-            if not input_class:
-                input_class = getattr(cls, "Input", None)
-                if input_class:
-                    warn_deprecation(
-                        f"Please use {cls.__name__}.Arguments instead of {cls.__name__}.Input."
-                        " Input is now only used in ClientMutationID.\n"
-                        "Read more:"
-                        " https://github.com/graphql-python/graphene/blob/v2.0.0/UPGRADE-v2.0.md#mutation-input"
-                    )
-            arguments = props(input_class) if input_class else {}
         if not resolver:
             mutate = getattr(cls, "mutate", None)
             assert mutate, "All mutations must define a mutate method in it"
             resolver = get_unbound_function(mutate)
-        if _meta.fields:
-            _meta.fields.update(fields)
-        else:
-            _meta.fields = fields
         _meta.interfaces = interfaces
         _meta.output = output
         _meta.resolver = resolver
