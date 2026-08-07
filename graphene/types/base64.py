@@ -16,7 +16,7 @@ class Base64(Scalar):
     def serialize(value):
         if not isinstance(value, bytes):
             if isinstance(value, str):
-                value = value.encode("utf-8")
+                pass
             else:
                 value = str(value).encode("utf-8")
         return b64encode(value).decode("utf-8")
