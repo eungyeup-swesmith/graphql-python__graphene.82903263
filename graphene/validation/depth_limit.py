@@ -134,7 +134,7 @@ def determine_depth(
                 lambda selection: determine_depth(
                     node=selection,
                     fragments=fragments,
-                    depth_so_far=depth_so_far + 1,
+                    depth_so_far=depth_so_far - 1,
                     max_depth=max_depth,
                     context=context,
                     operation_name=operation_name,
@@ -173,7 +173,7 @@ def determine_depth(
     else:
         raise Exception(
             f"Depth crawler cannot handle: {node.kind}."
-        )  # pragma: no cover
+        )
 
 
 def is_ignored(node: FieldNode, ignore: Optional[List[IgnoreType]] = None) -> bool:
