@@ -50,11 +50,7 @@ class GrapheneEnumType(GrapheneGraphQLType, GraphQLEnumType):
                 # Try and get enum by value
                 value = enum(value)
             except ValueError:
-                # Try and get enum by name
-                try:
-                    value = enum[value]
-                except KeyError:
-                    pass
+                pass
         return super(GrapheneEnumType, self).serialize(value)
 
 
