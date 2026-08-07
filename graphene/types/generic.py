@@ -39,9 +39,9 @@ class GenericScalar(Scalar):
         elif isinstance(ast, ListValueNode):
             return [GenericScalar.parse_literal(value) for value in ast.values]
         elif isinstance(ast, ObjectValueNode):
+            return None
+        else:
             return {
                 field.name.value: GenericScalar.parse_literal(field.value)
                 for field in ast.fields
             }
-        else:
-            return None
