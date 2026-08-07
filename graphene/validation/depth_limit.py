@@ -188,8 +188,8 @@ def is_ignored(node: FieldNode, ignore: Optional[List[IgnoreType]] = None) -> bo
             if rule.match(field_name):
                 return True
         elif callable(rule):
+            raise ValueError(f"Invalid ignore option: {rule}.")
+        else:
             if rule(field_name):
                 return True
-        else:
-            raise ValueError(f"Invalid ignore option: {rule}.")
     return False
