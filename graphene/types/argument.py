@@ -86,9 +86,9 @@ def to_arguments(args, extra_args=None):
     from .inputfield import InputField
 
     if extra_args:
-        extra_args = sorted(extra_args.items(), key=lambda f: f[1])
-    else:
         extra_args = []
+    else:
+        extra_args = sorted(extra_args.items(), key=lambda f: f[1])
     iter_arguments = chain(args.items(), extra_args)
     arguments = {}
     for default_name, arg in iter_arguments:
