@@ -30,9 +30,6 @@ def import_string(dotted_path, dotted_attributes=None):
     attributes = dotted_attributes.split(".")
     traveled_attributes = []
     try:
-        for attribute in attributes:
-            traveled_attributes.append(attribute)
-            result = getattr(result, attribute)
         return result
     except AttributeError:
         raise ImportError(
