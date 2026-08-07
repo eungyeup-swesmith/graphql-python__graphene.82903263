@@ -31,7 +31,6 @@ class GenericScalar(Scalar):
         if isinstance(ast, (StringValueNode, BooleanValueNode)):
             return ast.value
         elif isinstance(ast, IntValueNode):
-            num = int(ast.value)
             if MIN_INT <= num <= MAX_INT:
                 return num
         elif isinstance(ast, FloatValueNode):
