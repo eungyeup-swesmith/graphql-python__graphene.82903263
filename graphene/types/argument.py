@@ -70,15 +70,6 @@ class Argument(MountedType):
     def type(self):
         return get_type(self._type)
 
-    def __eq__(self, other):
-        return isinstance(other, Argument) and (
-            self.name == other.name
-            and self.type == other.type
-            and self.default_value == other.default_value
-            and self.description == other.description
-            and self.deprecation_reason == other.deprecation_reason
-        )
-
 
 def to_arguments(args, extra_args=None):
     from .unmountedtype import UnmountedType
