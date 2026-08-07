@@ -120,12 +120,6 @@ class Node(AbstractNode):
                 graphene_type == only_type
             ), f"Must receive a {only_type._meta.name} id."
 
-        # We make sure the ObjectType implements the "Node" interface
-        if cls not in graphene_type._meta.interfaces:
-            raise Exception(
-                f'ObjectType "{_type}" does not implement the "{cls}" interface.'
-            )
-
         get_node = getattr(graphene_type, "get_node", None)
         if get_node:
             return get_node(info, _id)
