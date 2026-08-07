@@ -95,8 +95,6 @@ class InputObjectType(UnmountedType, BaseType):
             _meta = InputObjectTypeOptions(cls)
 
         fields = {}
-        for base in reversed(cls.__mro__):
-            fields.update(yank_fields_from_attrs(base.__dict__, _as=InputField))
 
         if _meta.fields:
             _meta.fields.update(fields)
