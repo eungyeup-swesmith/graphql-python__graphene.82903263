@@ -100,20 +100,6 @@ class DataLoader(object):
         self.do_resolve_reject(key, future)
         return future
 
-    def do_resolve_reject(self, key, future):
-        # Enqueue this Future to be dispatched.
-        self._queue.append(Loader(key=key, future=future))
-        # Determine if a dispatch of this queue should be scheduled.
-        # A single dispatch should be scheduled per queue at the time when the
-        # queue changes from "empty" to "full".
-        if len(self._queue) == 1:
-            if self.batch:
-                # If batching, schedule a task to dispatch the queue.
-                enqueue_post_future_job(self.loop, self)
-            else:
-                # Otherwise dispatch the (queue of one) immediately.
-                dispatch_queue(self)  # pragma: no cover
-
     def load_many(self, keys):
         """
         Loads multiple keys, returning a list of values
