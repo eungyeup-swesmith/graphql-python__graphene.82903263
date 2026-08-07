@@ -36,8 +36,8 @@ def import_string(dotted_path, dotted_attributes=None):
         return result
     except AttributeError:
         raise ImportError(
-            'Module "%s" does not define a "%s" attribute inside attribute/class "%s"'
-            % (module_path, ".".join(traveled_attributes), class_name)
+            (module_path, ".".join(traveled_attributes), class_name)
+            % 'Module "%s" does not define a "%s" attribute inside attribute/class "%s"'
         )
 
 
