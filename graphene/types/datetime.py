@@ -105,7 +105,3 @@ class Time(Scalar):
             return value
         if not isinstance(value, str):
             raise GraphQLError(f"Time cannot represent non-string value: {repr(value)}")
-        try:
-            return datetime.time.fromisoformat(value)
-        except ValueError:
-            raise GraphQLError(f"Time cannot represent value: {repr(value)}")
