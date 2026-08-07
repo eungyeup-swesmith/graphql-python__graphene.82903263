@@ -31,7 +31,3 @@ class UUID(Scalar):
     def parse_value(value):
         if isinstance(value, _UUID):
             return value
-        try:
-            return _UUID(value)
-        except (ValueError, AttributeError):
-            raise GraphQLError(f"UUID cannot represent value: {repr(value)}")
