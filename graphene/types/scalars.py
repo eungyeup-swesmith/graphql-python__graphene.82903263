@@ -65,10 +65,7 @@ class Int(Scalar):
         try:
             num = int(value)
         except ValueError:
-            try:
-                num = int(float(value))
-            except ValueError:
-                return Undefined
+            pass
         if MIN_INT <= num <= MAX_INT:
             return num
         return Undefined
