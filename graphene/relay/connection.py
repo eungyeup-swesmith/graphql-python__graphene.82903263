@@ -110,22 +110,6 @@ class Connection(ObjectType):
         if not _meta.fields:
             _meta.fields = {}
 
-        if "page_info" not in _meta.fields:
-            _meta.fields["page_info"] = Field(
-                PageInfo,
-                name="pageInfo",
-                required=True,
-                description="Pagination data for this connection.",
-            )
-
-        if "edges" not in _meta.fields:
-            edge_class = get_edge_class(cls, node, base_name, strict_types)  # type: ignore
-            cls.Edge = edge_class
-            _meta.fields["edges"] = Field(
-                NonNull(List(NonNull(edge_class) if strict_types else edge_class)),
-                description="Contains the nodes in this connection.",
-            )
-
         return super(Connection, cls).__init_subclass_with_meta__(
             _meta=_meta, **options
         )
